@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npx next *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(grep -oE '\"\\\\[error\\\\][^\"]{1,400}' \"C:/Users/resea/.claude/projects/E--Automated-Claude-Projects-NovaNET-X/cf4fba30-77a2-4d26-89b3-9998b582c7c0/tool-results/mcp-Claude_Preview-preview_console_logs-1778740026836.txt\")",
+      "Bash(grep -A1 \"\\\\\\\\[error\\\\\\\\]\" \"C:/Users/resea/.claude/projects/E--Automated-Claude-Projects-NovaNET-X/cf4fba30-77a2-4d26-89b3-9998b582c7c0/tool-results/mcp-Claude_Preview-preview_console_logs-1778740026836.txt\")",
+      "Bash(grep -v \"^--$\")",
+      "Bash(awk '/INJECTED CODE/{flag=1} flag' \"C:/Users/resea/Downloads/logo.js\")",
+      "Bash(awk '/POS_DATA/{flag=1; next} flag && !/^\\\\s*-?[0-9]/{print NR\": \"$0}' \"C:/Users/resea/Downloads/logo.js\")",
+      "Bash(awk 'NR<78 || NR>82' \"C:/Users/resea/Downloads/logo.js\")",
+      "Bash(cp \"C:/Users/resea/Downloads/logo.js\" \"E:/Automated/Claude/Projects/NovaNET-X/app/components/logo-particles.js\" && wc -c \"E:/Automated/Claude/Projects/NovaNET-X/app/components/logo-particles.js\")",
+      "Bash(npm uninstall *)",
+      "Bash(node -e \"const m = require\\('react-resizable-panels'\\); console.log\\(Object.keys\\(m\\)\\)\")"
+    ]
+  }
+}

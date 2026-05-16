@@ -1,0 +1,226 @@
+@import url("https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nova-bg: #04060f;
+  --nova-grid: rgba(120, 180, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: radial-gradient(ellipse at top, #0b1530 0%, #04060f 55%, #02030a 100%);
+  color: #cfe2ff;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: "cv11", "ss01", "ss03";
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Pages that want to lock the viewport (e.g. /simulator) apply this class to body. */
+body.no-scroll {
+  overflow: hidden;
+  height: 100vh;
+}
+
+::selection {
+  background: rgba(34, 231, 255, 0.35);
+  color: #fff;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--nova-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nova-grid) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(155, 92, 255, 0.18), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(34, 231, 255, 0.18), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(255, 122, 61, 0.12), transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@layer components {
+  .glass {
+    @apply relative bg-[rgba(10,16,32,0.5)] backdrop-blur-md border border-[rgba(120,180,255,0.14)] rounded-2xl;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 0 28px rgba(34, 231, 255, 0.06),
+      inset 0 0 30px rgba(155, 92, 255, 0.04);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .glass:hover {
+    border-color: rgba(120, 180, 255, 0.28);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 0 40px rgba(34, 231, 255, 0.12),
+      inset 0 0 30px rgba(155, 92, 255, 0.06);
+  }
+  .glass-strong {
+    @apply relative bg-[rgba(8,14,28,0.72)] backdrop-blur-xl border border-[rgba(120,180,255,0.24)] rounded-2xl;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 0 50px rgba(34, 231, 255, 0.09),
+      inset 0 0 40px rgba(155, 92, 255, 0.07);
+  }
+  .neon-text {
+    text-shadow: 0 0 8px rgba(34, 231, 255, 0.35), 0 0 18px rgba(155, 92, 255, 0.2);
+  }
+  .heading {
+    @apply font-display tracking-[0.18em] uppercase font-medium;
+  }
+  .chip {
+    @apply text-[10px] uppercase tracking-[0.25em] px-2 py-1 rounded-full border border-[rgba(120,180,255,0.25)] bg-[rgba(34,231,255,0.05)] text-nova-cyan;
+  }
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-display uppercase tracking-[0.2em] text-[11px] text-white overflow-hidden isolate;
+    background: linear-gradient(135deg, #1d3aff 0%, #9b5cff 50%, #22e7ff 100%);
+    box-shadow: 0 0 24px rgba(34, 231, 255, 0.4), 0 0 60px rgba(155, 92, 255, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease;
+  }
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 62%
+    );
+    transform: translateX(-130%);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: -1;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 36px rgba(34, 231, 255, 0.55), 0 0 90px rgba(155, 92, 255, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .btn-primary:hover::before {
+    transform: translateX(130%);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full font-display uppercase tracking-[0.2em] text-[11px] text-nova-cyan border border-[rgba(120,180,255,0.3)] bg-[rgba(34,231,255,0.03)] overflow-hidden;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    backdrop-filter: blur(6px);
+  }
+  .btn-ghost::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at center,
+      rgba(34, 231, 255, 0.18),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .btn-ghost:hover {
+    color: #fff;
+    border-color: rgba(34, 231, 255, 0.7);
+    transform: translateY(-1px);
+  }
+  .btn-ghost:hover::after {
+    opacity: 1;
+  }
+  .data-num {
+    @apply font-display text-2xl text-white;
+    text-shadow: 0 0 18px rgba(34, 231, 255, 0.55);
+  }
+  .label-sm {
+    @apply text-[10px] uppercase tracking-[0.3em] text-[rgba(207,226,255,0.55)];
+  }
+}
+
+/* Custom slider */
+input[type="range"].nova-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].nova-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(90deg, #22e7ff, #9b5cff, #ff3d6e);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(34, 231, 255, 0.5);
+}
+input[type="range"].nova-slider::-moz-range-track {
+  height: 4px;
+  background: linear-gradient(90deg, #22e7ff, #9b5cff, #ff3d6e);
+  border-radius: 999px;
+}
+input[type="range"].nova-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #22e7ff;
+  box-shadow: 0 0 12px rgba(34, 231, 255, 0.9);
+}
+input[type="range"].nova-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #22e7ff;
+  box-shadow: 0 0 12px rgba(34, 231, 255, 0.9);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 16, 32, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #22e7ff, #9b5cff);
+  border-radius: 8px;
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent 50%),
+    radial-gradient(1px 1px at 40% 70%, white, transparent 50%),
+    radial-gradient(1.5px 1.5px at 70% 20%, #aee0ff, transparent 50%),
+    radial-gradient(1px 1px at 90% 60%, white, transparent 50%),
+    radial-gradient(1px 1px at 15% 80%, #ffd9aa, transparent 50%),
+    radial-gradient(1.5px 1.5px at 60% 45%, white, transparent 50%),
+    radial-gradient(1px 1px at 30% 10%, #c9d8ff, transparent 50%),
+    radial-gradient(1px 1px at 80% 85%, white, transparent 50%);
+  opacity: 0.7;
+  pointer-events: none;
+}
